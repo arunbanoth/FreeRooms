@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { loginUser } from "../services/authService";
 import { AuthContext } from "../context/AuthContext";
 
@@ -16,6 +16,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     try {
       const res = await loginUser(form);
@@ -25,7 +26,7 @@ export default function LoginPage() {
 
       setMessage("Login successful!");
 
-      // 👉 redirect based on role
+      // redirect based on role
       if (res.data.user.role === "owner") {
         navigate("/add-property");
       } else {
@@ -37,25 +38,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Login</h1>
+    <div className="auth-wrapper">
+      <div className="auth-card">
+        <h1 className="auth-title">Login</h1>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{ display: "flex", flexDirection: "column", maxWidth: 300, gap: 10 }}
-      >
-        <input name="email" placeholder="Email" onChange={handleChange} />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          onChange={handleChange}
-        />
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <input
+            className="auth-input"
+            name="email"
+            type="email"
+            placeholder="Email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
+          <input
+            className="auth-input"
+            name="password"
+            type="password"
+            placeholder="Password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">Login</button>
-      </form>
+          <button type="submit" className="auth-button">
+            Login
+          </button>
+        </form>
 
-      <p>{message}</p>
+        {message && <p className="auth-message">{message}</p>}
+
+        <div className="auth-footer">
+          Don&apos;t have an account?{" "}
+          <Link to="/register">Register here</Link>
+        </div>
+      </div>
     </div>
   );
 }

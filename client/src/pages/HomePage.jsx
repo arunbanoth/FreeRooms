@@ -44,21 +44,16 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Available Rooms & Floors</h1>
+    <div>
+      <h1 className="page-title">Available Rooms & Floors</h1>
+      <p className="page-subtitle">
+        Search verified owner-listed rooms and floors across Indian cities.
+      </p>
 
       {/* Filter bar */}
-      <form
-        onSubmit={handleFilterSubmit}
-        style={{
-          display: "flex",
-          gap: 10,
-          marginTop: 15,
-          marginBottom: 20,
-          flexWrap: "wrap",
-        }}
-      >
+      <form className="filter-bar" onSubmit={handleFilterSubmit}>
         <input
+          className="filter-input"
           name="city"
           placeholder="City (Hyderabad, Warangal...)"
           value={filters.city}
@@ -66,6 +61,7 @@ export default function HomePage() {
         />
 
         <select
+          className="filter-select"
           name="propertyType"
           value={filters.propertyType}
           onChange={handleChange}
@@ -77,61 +73,57 @@ export default function HomePage() {
         </select>
 
         <input
+          className="filter-input"
           name="minRent"
           type="number"
           placeholder="Min Rent"
           value={filters.minRent}
           onChange={handleChange}
-          style={{ width: 100 }}
         />
 
         <input
+          className="filter-input"
           name="maxRent"
           type="number"
           placeholder="Max Rent"
           value={filters.maxRent}
           onChange={handleChange}
-          style={{ width: 100 }}
         />
 
-        <button type="submit">Search</button>
-        <button type="button" onClick={handleClear}>
-          Clear
-        </button>
+        <div className="filter-actions">
+          <button type="submit" className="btn">
+            Search
+          </button>
+          <button type="button" className="btn secondary" onClick={handleClear}>
+            Clear
+          </button>
+        </div>
       </form>
 
-      {loading && <h3>Loading...</h3>}
+      {loading && <p>Loading...</p>}
 
-      {!loading && properties.length === 0 && <p>No properties found!</p>}
+      {!loading && properties.length === 0 && <p>No properties found.</p>}
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 20,
-          marginTop: 10,
-        }}
-      >
+      <div className="property-list">
         {properties.map((p) => (
-          <div
-            key={p._id}
-            style={{
-              border: "1px solid #ccc",
-              padding: 15,
-              borderRadius: 5,
-            }}
-          >
-            <h2>{p.title}</h2>
-            <p>
-              {p.city}, {p.state}
-            </p>
-            <p>
-              <strong>Rent:</strong> ₹{p.rent}
-            </p>
-            <p>
-              <strong>Type:</strong> {p.propertyType}
-            </p>
-            <a href={`/property/${p._id}`}>View Details</a>
+          <div key={p._id} className="property-card">
+            <div>
+              <div className="property-title">{p.title}</div>
+              <div className="property-location">
+                {p.city}, {p.state}
+              </div>
+              <div className="property-meta">
+                <strong>Rent:</strong> ₹{p.rent}
+              </div>
+              <div className="property-meta">
+                <strong>Type:</strong> {p.propertyType}
+              </div>
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <a className="property-link" href={`/property/${p._id}`}>
+                View Details
+              </a>
+            </div>
           </div>
         ))}
       </div>

@@ -81,14 +81,8 @@ export default function MyListingsPage() {
   }
 
   return (
-    <div
-      style={{
-        maxWidth: 900,
-        margin: "20px auto",
-        padding: "0 16px",
-      }}
-    >
-      <h1 style={{ textAlign: "center", marginBottom: 16 }}>My Listings</h1>
+    <div className="mylist-wrapper">
+      <h1 className="page-title mylist-title">My Listings</h1>
       {message && (
         <p style={{ textAlign: "center", marginBottom: 12 }}>{message}</p>
       )}
@@ -99,25 +93,11 @@ export default function MyListingsPage() {
         </p>
       )}
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 16,
-          marginTop: 16,
-        }}
-      >
+      <div className="mylist-list">
         {properties.map((p) => (
-          <div
-            key={p._id}
-            style={{
-              border: "1px solid #ccc",
-              padding: 16,
-              borderRadius: 4,
-            }}
-          >
+          <div key={p._id} className="property-card">
             {editingId === p._id ? (
-              // ---------- EDIT MODE -------------
+              /* ---------- EDIT MODE ---------- */
               <div>
                 <h2 style={{ marginTop: 0, marginBottom: 12 }}>Edit Listing</h2>
 
@@ -302,12 +282,24 @@ export default function MyListingsPage() {
                 </div>
 
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={() => saveEdit(p._id)}>Save</button>
-                  <button onClick={cancelEdit}>Cancel</button>
+                  <button
+                    className="mylist-btn"
+                    type="button"
+                    onClick={() => saveEdit(p._id)}
+                  >
+                    Save
+                  </button>
+                  <button
+                    className="mylist-btn secondary"
+                    type="button"
+                    onClick={cancelEdit}
+                  >
+                    Cancel
+                  </button>
                 </div>
               </div>
             ) : (
-              // ---------- VIEW MODE -------------
+              /* ---------- VIEW MODE ---------- */
               <div
                 style={{
                   display: "flex",
@@ -325,15 +317,21 @@ export default function MyListingsPage() {
                   </p>
                 </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 8,
-                  }}
-                >
-                  <button onClick={() => startEdit(p)}>Edit</button>
-                  <button onClick={() => handleDelete(p._id)}>Delete</button>
+                <div className="mylist-actions">
+                  <button
+                    className="mylist-btn"
+                    type="button"
+                    onClick={() => startEdit(p)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="mylist-btn danger"
+                    type="button"
+                    onClick={() => handleDelete(p._id)}
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
             )}

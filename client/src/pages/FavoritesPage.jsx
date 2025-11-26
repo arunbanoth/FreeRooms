@@ -8,6 +8,7 @@ export default function FavoritesPage() {
 
   useEffect(() => {
     loadFavorites();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function loadFavorites() {
@@ -21,31 +22,32 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div style={{ maxWidth: 900, margin: "20px auto", padding: "0 16px" }}>
-      <h1>My Favorite Properties</h1>
+    <div className="favorites-wrapper">
+      <h1 className="page-title favorite-title">My Favorite Properties</h1>
 
-      {favorites.length === 0 && <p>No favorites yet.</p>}
+      {favorites.length === 0 && (
+        <p style={{ textAlign: "center" }}>No favorites yet.</p>
+      )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 16 }}>
+      <div className="favorite-list">
         {favorites.map((f) => (
-          <div
-            key={f._id}
-            style={{
-              border: "1px solid #ccc",
-              padding: 12,
-              borderRadius: 4,
-              display: "flex",
-              justifyContent: "space-between",
-            }}
-          >
-            <div>
-              <h2>{f.property.title}</h2>
-              <p>
+          <div key={f._id} className="property-card favorite-card">
+            <div className="favorite-content">
+              <div className="property-title">{f.property.title}</div>
+              <div className="property-location">
                 {f.property.city}, {f.property.state}
-              </p>
-              <p>Rent: ₹{f.property.rent}</p>
+              </div>
+              <div className="property-meta">
+                <strong>Rent:</strong> ₹{f.property.rent}
+              </div>
             </div>
-            <button onClick={() => handleRemove(f.property._id)}>Remove</button>
+
+            <button
+              className="favorite-remove-btn"
+              onClick={() => handleRemove(f.property._id)}
+            >
+              Remove
+            </button>
           </div>
         ))}
       </div>

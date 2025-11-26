@@ -36,7 +36,6 @@ export default function AddPropertyPage() {
 
       setMessage("Property added successfully!");
 
-      // clear form
       setForm({
         title: "",
         description: "",
@@ -59,218 +58,155 @@ export default function AddPropertyPage() {
   };
 
   return (
-    <div
-      style={{
-        maxWidth: 900,
-        margin: "20px auto",
-        padding: "0 16px",
-      }}
-    >
-      <h1 style={{ marginBottom: 16 }}>Add Property</h1>
-      {message && <p style={{ marginBottom: 12 }}>{message}</p>}
+    <div className="addprop-wrapper">
+      <h1 className="page-title addprop-title">Add Property</h1>
 
-      <form onSubmit={handleSubmit}>
-        {/* Title */}
-        <div style={{ marginBottom: 8 }}>
-          <label>
-            Title:
-            <br />
+      <div className="addprop-card">
+        <form className="addprop-form" onSubmit={handleSubmit}>
+          {/* Title */}
+          <div>
+            <div className="addprop-label">Title:</div>
             <input
+              className="addprop-input"
               name="title"
               value={form.title}
               onChange={handleChange}
-              style={{ width: "100%" }}
               placeholder="e.g. 1BHK for rent in Ameerpet"
               required
             />
-          </label>
-        </div>
+          </div>
 
-        {/* Description */}
-        <div style={{ marginBottom: 8 }}>
-          <label>
-            Description:
-            <br />
+          {/* Description */}
+          <div>
+            <div className="addprop-label">Description:</div>
             <textarea
+              className="addprop-textarea"
               name="description"
               value={form.description}
               onChange={handleChange}
               rows={3}
-              style={{ width: "100%" }}
               placeholder="Short description (balcony, ventilation, etc.)"
             />
-          </label>
-        </div>
+          </div>
 
-        {/* City / State / Locality / Pincode */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8,
-            marginBottom: 8,
-          }}
-        >
-          <div>
-            <label>
-              City:
-              <br />
+          {/* City / State / Locality / Pincode */}
+          <div className="addprop-row-2">
+            <div>
+              <div className="addprop-label">City:</div>
               <input
+                className="addprop-input"
                 name="city"
                 value={form.city}
                 onChange={handleChange}
-                style={{ width: "100%" }}
                 required
               />
-            </label>
-          </div>
-
-          <div>
-            <label>
-              State:
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">State:</div>
               <input
+                className="addprop-input"
                 name="state"
                 value={form.state}
                 onChange={handleChange}
-                style={{ width: "100%" }}
                 required
               />
-            </label>
-          </div>
-
-          <div>
-            <label>
-              Locality:
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">Locality:</div>
               <input
+                className="addprop-input"
                 name="locality"
                 value={form.locality}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               />
-            </label>
-          </div>
-
-          <div>
-            <label>
-              Pincode:
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">Pincode:</div>
               <input
+                className="addprop-input"
                 name="pincode"
                 value={form.pincode}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               />
-            </label>
+            </div>
           </div>
-        </div>
 
-        {/* Rent / Deposit */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8,
-            marginBottom: 8,
-          }}
-        >
-          <div>
-            <label>
-              Rent (₹):
-              <br />
+          {/* Rent / Deposit */}
+          <div className="addprop-row-2">
+            <div>
+              <div className="addprop-label">Rent (₹):</div>
               <input
+                className="addprop-input"
                 name="rent"
                 type="number"
                 value={form.rent}
                 onChange={handleChange}
-                style={{ width: "100%" }}
                 required
               />
-            </label>
-          </div>
-
-          <div>
-            <label>
-              Deposit (₹):
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">Deposit (₹):</div>
               <input
+                className="addprop-input"
                 name="deposit"
                 type="number"
                 value={form.deposit}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               />
-            </label>
+            </div>
           </div>
-        </div>
 
-        {/* PropertyType / Furnishing / PreferredTenants */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr 1fr",
-            gap: 8,
-            marginBottom: 12,
-          }}
-        >
-          <div>
-            <label>
-              Property Type:
-              <br />
+          {/* PropertyType / Furnishing / PreferredTenants */}
+          <div className="addprop-row-3">
+            <div>
+              <div className="addprop-label">Property Type:</div>
               <select
+                className="addprop-select"
                 name="propertyType"
                 value={form.propertyType}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               >
                 <option value="private_room">Private Room</option>
                 <option value="shared_room">Shared Room</option>
                 <option value="entire_floor">Entire Floor</option>
               </select>
-            </label>
-          </div>
-
-          <div>
-            <label>
-              Furnishing:
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">Furnishing:</div>
               <select
+                className="addprop-select"
                 name="furnishing"
                 value={form.furnishing}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               >
                 <option value="unfurnished">Unfurnished</option>
                 <option value="semi">Semi</option>
                 <option value="fully">Fully</option>
               </select>
-            </label>
-          </div>
-
-          <div>
-            <label>
-              Preferred Tenants:
-              <br />
+            </div>
+            <div>
+              <div className="addprop-label">Preferred Tenants:</div>
               <select
+                className="addprop-select"
                 name="preferredTenants"
                 value={form.preferredTenants}
                 onChange={handleChange}
-                style={{ width: "100%" }}
               >
                 <option value="any">Any</option>
                 <option value="family">Family</option>
                 <option value="bachelors">Bachelors</option>
                 <option value="students">Students</option>
               </select>
-            </label>
+            </div>
           </div>
-        </div>
 
-        <button type="submit" style={{ width: "100%", marginTop: 8 }}>
-          Add Property
-        </button>
-      </form>
+          <button type="submit" className="addprop-button">
+            Add Property
+          </button>
+        </form>
+
+        {message && <p className="addprop-message">{message}</p>}
+      </div>
     </div>
   );
 }
